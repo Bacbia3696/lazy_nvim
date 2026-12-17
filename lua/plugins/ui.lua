@@ -126,6 +126,9 @@ return {
     opts = {
       style = "night",
       transparent = true,
+      on_colors = function(colors)
+        colors.comment = "#7a83ad"
+      end,
       on_highlights = function(hl, colors)
         hl.SignColumn = { bg = colors.none }
         hl.CursorLine = { bg = colors.bg_highlight }
@@ -151,6 +154,17 @@ return {
         hl.ComplHint = { fg = "#6178a8", italic = true }
         hl.DiagnosticUnnecessary = { italic = true, fg = colors.fg_dark, undercurl = false }
         hl.ColorColumn = { bg = colors.bg_highlight }
+        for _, group in ipairs({ "LspInlayHint", "GitSignsCurrentLineBlame", "SnacksPickerDir", "BlinkCmpGhostText" }) do
+          hl[group] = { fg = colors.dark5 }
+        end
+
+        -- quieter diffs: fainter line tints, and inline changes only slightly above DiffChange
+        local blend = require("tokyonight.util").blend_bg
+        -- hl.DiffAdd = { bg = blend(colors.green2, 0.12) }
+        -- hl.DiffDelete = { bg = blend(colors.red1, 0.12) }
+        hl.DiffText = { bg = blend(colors.blue7, 0.5) }
+        hl.DiffviewDiffDeleteDim = { fg = colors.fg_gutter }
+        hl.DiffviewFolded = { fg = colors.dark3, italic = true }
 
         for _, v in ipairs({ "Rare", "Cap", "Local", "Bad" }) do
           hl["Spell" .. v] = { undercurl = true }

@@ -22,9 +22,14 @@ vim.o.cursorlineopt = "number"
 
 -- ui options
 vim.o.showtabline = 0
-vim.o.listchars = [[eol:¬,tab:▸·,trail:●]]
+-- vim.o.listchars = [[eol:¬,tab:▸·,trail:●]]
+vim.o.listchars = [[eol:¬,tab:  ,trail:●]]
 vim.o.signcolumn = "yes:1"
 vim.o.fillchars = [[eob: ,fold: ,foldopen:,foldsep: ,foldclose:,vert:▏]]
+-- quieter diffs: hatched filler lines, whole-word inline changes instead of per-character
+vim.opt.fillchars:append("diff:╱")
+vim.opt.diffopt:remove("inline:char")
+vim.opt.diffopt:append("inline:word,algorithm:histogram")
 vim.o.foldcolumn = "0"
 vim.o.foldlevel = 99
 vim.o.foldlevelstart = 99

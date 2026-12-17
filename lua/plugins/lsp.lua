@@ -24,6 +24,7 @@ return {
           settings = {
             gopls = {
               usePlaceholders = true,
+              buildFlags = { "-mod=readonly" },
               hints = {
                 parameterNames = true,
               },

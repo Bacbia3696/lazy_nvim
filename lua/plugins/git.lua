@@ -25,6 +25,14 @@ return {
     },
     opts = {
       enhanced_diff_hl = true,
+      hooks = {
+        view_post_layout = function(view)
+          for _, pane in pairs(view.winopts.diff2) do
+            pane.foldtext = "'  ⋯ ' . (v:foldend - v:foldstart + 1) . ' lines'"
+            table.insert(pane.winhl, "Folded:DiffviewFolded")
+          end
+        end,
+      },
       view = {
         merge_tool = { layout = "diff3_mixed" },
       },

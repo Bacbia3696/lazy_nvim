@@ -36,6 +36,8 @@ return {
       },
     },
     opts = {
+      -- Copilot disabled: with NES on, LazyVim's sidekick extra still starts the copilot LSP
+      nes = { enabled = false },
       -- Work with AI cli tools directly from within Neovim
       cli = {
         tools = {
